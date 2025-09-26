@@ -27,6 +27,7 @@
     such as the Seagate Barracuda. It is meant for independent research on firmware.
 """
 from collections import OrderedDict
+from functools import reduce
 import sys
 import struct
 from datetime import datetime
@@ -150,7 +151,7 @@ def struct_to_string(struct_definition, struct_data):
     
 def checksum_data_16bit(data):
     """Calculate 16 bit  checksum (really just summing up shorts) over a chunk."""
-    return reduce(lambda r, x: (r + x) & 0xFFFF, map(lambda (x, y): (ord(y) << 8) | ord(x), zip(*[iter(data)] * 2)), 0) 
+    return reduce(lambda r, x: (r + x) & 0xFFFF, map(lambda t: (t[1] << 8) | t[0], zip(*[iter(data)] * 2)), 0)
     
 def parse_overlay(chunk):
     header_raw = chunk["content_raw"][:sizeof(OVERLAY_HEADER_DEFINITION)]
@@ -252,7 +253,7 @@ def load_file(filename):
                                                     int("%02x" % ((compilation_time >> 24) & 0xFF)),
                                                     int("%02x" % ((compilation_time >> 16) & 0xFF)))
             
-        except Exception, ex:
+        except Exception as ex:
             pass
             
         chunk = {"chunk_index": chunk_index, "file_offset": offset, "header": header, "content_raw": content_raw, "content_crc": crc, \
@@ -333,9 +334,9 @@ if __name__ == "__main__":
                 (chunk["sections_header"]["file_offset"], chunk["sections_header"]["magic"], chunk["sections_header"]["field_14"], chunk["sections_header"]["checksum"], \
                  chunk["sections_header"]["field_18"], chunk["sections_header"]["field_1C"]))
             if "sections" in chunk:
-                for (section_list, i) in zip(chunk["sections"], xrange(0, 1000)):
+                for (section_list, i) in zip(chunk["sections"], range(0, 1000)):
                     print("\t\tSection run %d: file offset = 0x%x" % (i, section_list["file_offset"]))
-                    for (section, j) in zip(section_list["sections"], xrange(0, 1000)):
+                    for (section, j) in zip(section_list["sections"], range(0, 1000)):
                         section_offset = section["file_offset"]
                         section_size = section["size"]
                         print("\t\t\tSection %d: file offset = 0x%x, load address = 0x%x, size = 0x%x, load = %s" % \

@@ -65,10 +65,10 @@ def hdd_crc16(data):
     
     crc = 0
     for i in range(0, len(data), 4):
-        crc = hdd_update_crc16_byte(ord(data[i + 3]), crc)
-        crc = hdd_update_crc16_byte(ord(data[i + 2]), crc)
-        crc = hdd_update_crc16_byte(ord(data[i + 1]), crc)
-        crc = hdd_update_crc16_byte(ord(data[i + 0]), crc)
+        crc = hdd_update_crc16_byte(data[i + 3], crc)
+        crc = hdd_update_crc16_byte(data[i + 2], crc)
+        crc = hdd_update_crc16_byte(data[i + 1], crc)
+        crc = hdd_update_crc16_byte(data[i + 0], crc)
     return crc
 
 def hdd_update_crc16_byte(data, crc):
