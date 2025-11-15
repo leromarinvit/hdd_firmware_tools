@@ -128,7 +128,15 @@ ARTIFACT_NAMES = {ARTIFACT_OVERLAY: "Overlay",
                0x4b: "?",
                0xd: "?",
                0x43: "?",
-               0x442: "?"}
+               0x442: "?",
+               0x19: "Signed LOD header",
+               0x47: "?",
+               0x22: "?",
+               0x1d: "?",
+               0x9026: "?",
+               0x45: "?",
+               0x7f: "?",
+               0x1a: "Signature"}
                            
 def parse_struct(struct_definition, data, offset = 0):
     """Parse a structure according to its definition.
@@ -200,7 +208,7 @@ def parse_sections(content_raw, chunk_list_heads, file_offset = None):
     return chunk_lists
     
 def parse_chunk_content(chunk):
-    if chunk["header"]["type"] in [ARTIFACT_FLASH_LOADER, ARTIFACT_BOOT_FW, ARTIFACT_MAIN_FW, ARTIFACT_MAYBE_BSS]:
+    if chunk["header"]["type"] in [ARTIFACT_FLASH_LOADER, ARTIFACT_BOOT_FW, ARTIFACT_MAIN_FW, ARTIFACT_MAYBE_BSS, 0x22, 0x9026]:
         segment_header_size = sizeof(SEGMENT_HEADER_DEFINITION)
         sections_header_size = sizeof(SECTIONS_HEADER_DEFINITION)
         segment_header = parse_struct(SEGMENT_HEADER_DEFINITION, chunk["content_raw"][:segment_header_size])
